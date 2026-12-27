@@ -8,7 +8,6 @@ import {
   GitBranch,
   Cpu,
   MapPin,
-  ArrowUpRight,
 } from "lucide-react";
 import { PROFILE } from "@/lib/portfolio-data";
 import type { Profile } from "@/lib/portfolio-data";
@@ -148,10 +147,15 @@ export function Achievements() {
                             href={l.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex items-center gap-1 border border-ink/20 bg-paper px-2 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-2 transition-colors hover:border-ink/45 hover:text-ink`}
+                            className={`flex items-baseline gap-1 border border-ink/20 bg-paper px-2 py-1 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-2 transition-colors hover:border-ink/45 hover:text-ink`}
                           >
                             {l.label}
-                            <ArrowUpRight className="h-2.5 w-2.5" />
+                            <span
+                              className="font-display text-[10px] normal-case tracking-normal text-clay"
+                              aria-hidden="true"
+                            >
+                              †
+                            </span>
                           </a>
                         ))}
                       </div>

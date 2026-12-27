@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, PenLine } from "lucide-react";
+import { PenLine } from "lucide-react";
 import { PROFILE } from "@/lib/portfolio-data";
 
 /**
@@ -26,7 +26,7 @@ export function Hero() {
     <section
       ref={ref}
       id="hero"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pb-16 pt-28 sm:px-6"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pb-32 pt-28 sm:px-6 sm:pb-24"
     >
       {/* margin note */}
       <div className="pointer-events-none absolute left-3 top-1/2 hidden -translate-y-1/2 -rotate-90 items-center gap-3 font-mono text-[9px] uppercase tracking-[0.3em] text-ink-3 2xl:flex">
@@ -90,11 +90,9 @@ export function Hero() {
             >
               <Link href="/about" className="btn-ink">
                 Begin the record
-                <ArrowDown className="h-3.5 w-3.5" />
               </Link>
               <Link href="/contact" className="btn-outline">
                 Write to me
-                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
@@ -159,16 +157,19 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* scroll cue */}
+      {/* scroll cue — a footnote, not a button */}
       <a
         href="#next"
-        className="animate-fade-up absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-[9px] uppercase tracking-[0.26em] text-ink-3"
+        className="animate-fade-up absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
         style={{ animationDelay: "0.9s" }}
       >
-        <span>Read on</span>
-        <span className="flex h-8 w-5 items-start justify-center rounded-full border border-ink/30 p-1">
-          <ArrowDown className="h-3 w-3 text-clay" />
+        <span className="display-italic text-sm text-ink-3">
+          the record continues
         </span>
+        <span
+          className="thread-line block h-9 w-px bg-ink/25"
+          aria-hidden="true"
+        />
       </a>
     </section>
   );

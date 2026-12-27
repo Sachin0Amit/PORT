@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
+import { PROFILE } from "@/lib/portfolio-data";
 
 export const LINKS = [
   { label: "Home", href: "/" },
@@ -78,17 +79,25 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Right side utility — desktop only, never displaces the links */}
-        <div className="hidden shrink-0 items-center lg:flex">
-          <a
-            href="https://github.com/Sachin0Amit"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center border border-ink/20 text-ink-2 transition-colors hover:border-ink/45 hover:text-ink"
-            aria-label="GitHub profile"
-          >
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+        {/* Right side utilities — desktop only, never displaces the links */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          {PROFILE.socials
+            .filter((s) => ["GitHub", "LinkedIn"].includes(s.label))
+            .map((s) => {
+              const Icon = s.label === "GitHub" ? Github : Linkedin;
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 items-center justify-center border border-ink/20 text-ink-2 transition-colors hover:border-clay hover:text-clay"
+                  aria-label={`${s.label} profile`}
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
         </div>
       </nav>
     </header>

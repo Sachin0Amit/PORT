@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp } from "lucide-react";
 import { playSound } from "@/hooks/use-sound";
 
 /** Ink-stamp "back to top" button, appears after the first screen. */
@@ -30,10 +29,11 @@ export function BackToTop() {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-[9800] flex h-14 w-14 flex-col items-center justify-center gap-0.5 rounded-full border-[1.5px] border-ink/60 bg-paper-2 font-mono text-[8px] uppercase tracking-[0.18em] text-ink shadow-[0_10px_24px_-16px_rgba(27,24,19,0.6)] md:bottom-8 md:right-8"
+          className="fixed bottom-6 right-6 z-[9800] flex h-14 w-14 items-center justify-center rounded-full border-[1.5px] border-ink/60 bg-paper-2 shadow-[0_10px_24px_-16px_rgba(27,24,19,0.6)] md:bottom-8 md:right-8"
         >
-          <ArrowUp className="h-3.5 w-3.5" />
-          <span>Top</span>
+          <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink">
+            Top
+          </span>
         </motion.button>
       )}
     </AnimatePresence>

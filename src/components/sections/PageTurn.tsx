@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/effects/Reveal";
 
 interface PageTurnProps {
@@ -40,10 +39,15 @@ export function PageTurn({ plate, next }: PageTurnProps) {
           </p>
           <Link
             href={next.href}
-            className="btn-ink mt-8"
+            className="btn-ink group mt-8"
           >
             Turn the page
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            <span
+              aria-hidden="true"
+              className="text-[13px] leading-none tracking-[0.45em] transition-[letter-spacing] duration-300 group-hover:tracking-[0.85em]"
+            >
+              ···
+            </span>
           </Link>
         </Reveal>
       </div>

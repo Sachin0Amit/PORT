@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Briefcase, Languages } from "lucide-react";
+import { Briefcase, Languages } from "lucide-react";
 import { PROFILE } from "@/lib/portfolio-data";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "@/components/effects/Reveal";
@@ -14,7 +14,7 @@ export function Goals() {
         <SectionHeading
           index="04"
           title="Missions ahead"
-          subtitle="Three objectives for the next few orbits. Progress bars are honest, not aspirational."
+          subtitle="Three objectives for the next few semesters. Progress bars are honest, not aspirational."
           accent="forest"
         />
 
@@ -68,9 +68,8 @@ export function Goals() {
                       </div>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-ink/12 pt-3 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-3">
+                    <div className="mt-6 border-t border-ink/12 pt-3 font-mono text-[8px] uppercase tracking-[0.16em] text-ink-3">
                       <span>Filed · ongoing</span>
-                      <ArrowUpRight className="h-3 w-3 text-ink-3 transition-colors group-hover:text-clay" />
                     </div>
                   </div>
                 </article>
