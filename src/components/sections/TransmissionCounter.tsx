@@ -10,7 +10,7 @@ interface CounterData {
   degraded?: boolean;
 }
 
-/** Live count of transmissions received, polled from the contact API. */
+/** Live count of letters through the desk, polled from the contact API. */
 export function TransmissionCounter() {
   const [data, setData] = useState<CounterData | null>(null);
   const [pulse, setPulse] = useState(false);
@@ -67,7 +67,7 @@ export function TransmissionCounter() {
       </span>
       <div className="flex flex-col leading-none">
         <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-3">
-          Transmissions received
+          Letters delivered
         </span>
         <span className="mt-1 font-display text-xl leading-none">
           {String(total).padStart(3, "0")}

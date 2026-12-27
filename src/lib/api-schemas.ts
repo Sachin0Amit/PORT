@@ -12,7 +12,7 @@ export const ContactSchema = z.object({
     .string({ error: "Missing required fields: name, email, message" })
     .trim()
     .max(254, "Email exceeds 254 characters")
-    .email("Invalid return frequency (email)"),
+    .email("That email address doesn't look right"),
   frequency: z.string().trim().max(32, "Frequency exceeds 32 characters").optional(),
   message: z
     .string({ error: "Missing required fields: name, email, message" })

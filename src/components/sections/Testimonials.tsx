@@ -84,7 +84,7 @@ export function Testimonials() {
         <SectionHeading
           index="11"
           title="Letters received"
-          subtitle="Notes from classmates, teammates and visitors. File your own — it joins the record within seconds."
+          subtitle="Notes from classmates, teammates and visitors — file your own below; it joins the record exactly as written."
           accent="clay"
           as="h1"
         />

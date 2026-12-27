@@ -164,7 +164,11 @@ export const PROFILE = {
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/Sachin0Amit", handle: "@Sachin0Amit" },
-    { label: "LinkedIn", href: "#", handle: "in/sachinkumar" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/sachin-kumar-351014166/",
+      handle: "in/sachin-kumar-351014166",
+    },
     {
       label: "Email",
       href: "mailto:sachinamit7144097@gmail.com",

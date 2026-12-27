@@ -61,7 +61,7 @@ export function TestimonialForm({ onSubmitted }: { onSubmitted: () => void }) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "transmission failed");
+        throw new Error(err.error || "The note didn't go through");
       }
       playSound("success");
       toast.success("Letter filed", {

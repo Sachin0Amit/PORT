@@ -43,8 +43,24 @@ export function ParallaxBreak({ title, subtitle, plate }: ParallaxBreakProps) {
           <p className="pretty mx-auto mt-5 max-w-xl font-sans text-sm leading-relaxed text-ink-2">
             {subtitle}
           </p>
-          <div className="ornament mt-6 text-2xl" aria-hidden="true">
-            ✦
+          <div className="mt-6 flex justify-center" aria-hidden="true">
+            <svg
+              viewBox="0 0 64 24"
+              className="h-5 w-16 text-clay"
+              fill="none"
+              stroke="currentColor"
+            >
+              <line x1="2" y1="12" x2="22" y2="12" strokeWidth="1" />
+              <rect
+                x="28"
+                y="7"
+                width="10"
+                height="10"
+                transform="rotate(45 33 12)"
+                strokeWidth="1.2"
+              />
+              <line x1="42" y1="12" x2="62" y2="12" strokeWidth="1" />
+            </svg>
           </div>
         </motion.div>
       </div>

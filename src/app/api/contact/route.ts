@@ -22,7 +22,7 @@ interface ContactPayload {
 }
 
 /**
- * Receives "transmissions" from the portfolio contact form and persists
+ * Receives letters from the portfolio contact form and persists
  * them to SQLite via Prisma. Falls back to an in-memory buffer if the
  * database is unavailable so the form never hard-fails.
  */
@@ -51,7 +51,7 @@ async function saveTransmission(payload: ContactPayload) {
 export async function POST(req: Request) {
   try {
     if (!checkRateLimit(req, "contact", { limit: 5, windowMs: 60_000 })) {
-      return rateLimitedResponse("Too many transmissions — retry in a minute");
+      return rateLimitedResponse("Too many letters at once — try again in a minute");
     }
 
     const parsed = ContactSchema.safeParse(await readJsonBody(req));
@@ -77,13 +77,13 @@ export async function POST(req: Request) {
       ok: true,
       id: result.id,
       persisted: result.persisted,
-      message: "Signal received and decoded successfully.",
+      message: "Letter received and filed.",
     });
   } catch (err) {
     const bodyErr = bodyErrorResponse(err);
     if (bodyErr) return bodyErr;
     return NextResponse.json(
-      { ok: false, error: "Failed to decode transmission" },
+      { ok: false, error: "The letter didn't go through — please try again" },
       { status: 500 }
     );
   }
