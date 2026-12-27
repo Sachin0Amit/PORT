@@ -6,7 +6,7 @@ import { ParallaxBreak } from "@/components/sections/ParallaxBreak";
 export const metadata: Metadata = {
   title: "Contact — Sachin Kumar",
   description:
-    "Notes from people I have worked with, and a desk to write your own letter. Every one reaches the same inbox and gets a reply within a day.",
+    "Notes from classmates and teammates, plus a direct line to Sachin — questions, ideas and opportunities welcome.",
 };
 
 export default function ContactPage() {
@@ -16,8 +16,8 @@ export default function ContactPage() {
       <Testimonials />
       <ParallaxBreak
         plate="D"
-        title="The letter desk"
-        subtitle="No autoresponder on the other side — one student, one inbox, every letter read."
+        title="Say hello"
+        subtitle="Write something below — it lands straight in my inbox, and I answer every one."
       />
       <Contact />
     </>

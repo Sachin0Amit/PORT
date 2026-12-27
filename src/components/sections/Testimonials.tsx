@@ -84,18 +84,14 @@ export function Testimonials() {
         <SectionHeading
           index="11"
           title="Letters received"
-          subtitle="Notes from classmates, teammates and visitors — file your own below; it joins the record exactly as written."
+          subtitle="Notes from classmates, teammates and visitors — if we've crossed paths, leave one too."
           accent="clay"
           as="h1"
         />
 
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 border border-ink/20 bg-paper-2 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-3">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-clay opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-clay" />
-            </span>
-            Live · {items.length} {items.length === 1 ? "letter" : "letters"} filed
+            {items.length} {items.length === 1 ? "letter" : "letters"} so far
           </div>
           <TestimonialForm onSubmitted={fetchTestimonials} />
         </div>

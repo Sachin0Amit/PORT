@@ -12,7 +12,7 @@ const ACCENTS = [
   { value: "ochre", label: "Ochre", color: "#96711f" },
 ] as const;
 
-/** Letter of recommendation: name, role, relation, verification, stars, quote. */
+/** Leave a note: name, role, relation, verification, stars, quote. */
 export function TestimonialForm({ onSubmitted }: { onSubmitted: () => void }) {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
@@ -41,13 +41,13 @@ export function TestimonialForm({ onSubmitted }: { onSubmitted: () => void }) {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.author || !form.role || !form.quote) {
-      toast.error("Letter incomplete", {
+      toast.error("Missing details", {
         description: "Name, role and your testimonial are required.",
       });
       return;
     }
     if (form.quote.trim().length < 10) {
-      toast.error("Letter too short", {
+      toast.error("A little longer", {
         description: "Please write at least 10 characters.",
       });
       return;
@@ -61,11 +61,11 @@ export function TestimonialForm({ onSubmitted }: { onSubmitted: () => void }) {
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "The note didn't go through");
+        throw new Error(err.error || "Could not send");
       }
       playSound("success");
-      toast.success("Letter filed", {
-        description: "Your note has been added to the record.",
+      toast.success("Note added", {
+        description: "Your note is on the record — thanks.",
       });
       setForm({ author: "", role: "", relation: "", quote: "", verifyLink: "" });
       setRating(5);
@@ -73,7 +73,7 @@ export function TestimonialForm({ onSubmitted }: { onSubmitted: () => void }) {
       setOpen(false);
       onSubmitted();
     } catch (err) {
-      toast.error("Could not file the letter", {
+      toast.error("Could not send", {
         description: err instanceof Error ? err.message : "Please try again.",
       });
     } finally {
@@ -124,10 +124,10 @@ export function TestimonialForm({ onSubmitted }: { onSubmitted: () => void }) {
                   </span>
                   <div>
                     <div className="font-display text-base font-semibold">
-                      File a letter
+                      Leave a note
                     </div>
                     <div className="font-mono text-[8px] uppercase tracking-[0.2em] text-ink-3">
-                      Tell the record who you are
+                      It joins the letters below
                     </div>
                   </div>
                 </div>
@@ -280,12 +280,12 @@ export function TestimonialForm({ onSubmitted }: { onSubmitted: () => void }) {
                   {sending ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Filing…
+                      Sending…
                     </>
                   ) : (
                     <>
                       <Send className="h-4 w-4" />
-                      File the letter
+                      Post the note
                     </>
                   )}
                 </button>
