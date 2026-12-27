@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, FolderOpen, PenLine } from "lucide-react";
+import { FolderOpen, PenLine } from "lucide-react";
 import { PROFILE } from "@/lib/portfolio-data";
 import type { Profile } from "@/lib/portfolio-data";
 import { SectionHeading } from "./SectionHeading";
@@ -68,7 +68,6 @@ export function Projects() {
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                   <Link href="/skills#platforms" className="btn-ink">
                     See coding stats
-                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                   <Link href="/record" className="btn-outline">
                     View credentials
@@ -172,9 +171,12 @@ export function Projects() {
                             }}
                           />
                         </div>
-                        <span className="mt-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-clay">
+                        <span className="mt-4 flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-clay">
                           Read the full report
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          <span
+                            aria-hidden="true"
+                            className="h-px w-6 bg-clay/60 transition-all duration-300 group-hover:w-12"
+                          />
                         </span>
                       </div>
                     </div>

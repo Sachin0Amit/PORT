@@ -96,7 +96,7 @@ export function Footer() {
                 <p className="mt-2 font-mono text-[10px] leading-relaxed text-ink-2">
                   v2.1 · 6 pages · multi-page edition
                   <br />
-                  Signal clear · orbit stable
+                  Typeset by hand · no templates
                 </p>
               </div>
             </div>

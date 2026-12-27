@@ -73,7 +73,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ── paper texture & grid ───────────────────────────────────── */
+/* ── paper texture & grid ───────────────────────────────── */
 .paper-bg {
   background-color: var(--color-paper);
   background-image:
@@ -104,7 +104,7 @@ body {
     0 2px 6px -2px rgba(27, 24, 19, 0.12);
 }
 
-/* ── typography helpers ─────────────────────────────────────── */
+/* ── typography helpers ─────────────────────────────────── */
 .font-display { font-family: var(--font-display); }
 .font-mono { font-family: var(--font-mono); }
 
@@ -150,7 +150,7 @@ body {
   padding-bottom: 2px;
 }
 
-/* ── rules & ornaments ──────────────────────────────────────── */
+/* ── rules & ornaments ──────────────────────────────────── */
 .hairline { border-color: rgba(27, 24, 19, 0.16); }
 .hairline-strong { border-color: rgba(27, 24, 19, 0.32); }
 
@@ -172,7 +172,7 @@ body {
   color: var(--color-clay);
 }
 
-/* ── cards ──────────────────────────────────────────────────── */
+/* ── cards ──────────────────────────────────────────────── */
 .card-paper {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 42%),
@@ -211,7 +211,30 @@ body {
   border-width: 0 1px 1px 0;
 }
 
-/* ── ink stamp ─────────────────────────────────────────────── */
+/* ── ink stamp ───────────────────────────────────────── */
+/* ── scroll cue: a bead sliding down a thread ───────────── */
+.thread-line {
+  position: relative;
+  overflow: hidden;
+}
+.thread-line::after {
+  content: "";
+  position: absolute;
+  left: -1.5px;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-clay);
+  animation: thread-fall 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes thread-fall {
+  0% { transform: translateY(-5px); opacity: 0; }
+  20% { opacity: 1; }
+  75% { transform: translateY(34px); opacity: 1; }
+  100% { transform: translateY(40px); opacity: 0; }
+}
+
 .stamp {
   font-family: var(--font-mono);
   font-size: 9px;
@@ -224,7 +247,7 @@ body {
   mask-image: radial-gradient(circle at 30% 20%, black 92%, rgba(0, 0, 0, 0.65) 100%);
 }
 
-/* ── archival image treatment ───────────────────────────────── */
+/* ── archival image treatment ───────────────────────────── */
 .duotone {
   filter: grayscale(1) sepia(0.42) contrast(1.05) brightness(1.02);
   transition: filter 0.6s ease;
@@ -234,7 +257,7 @@ body {
   filter: grayscale(0.1) sepia(0.12) contrast(1.02);
 }
 
-/* ── buttons ────────────────────────────────────────────────── */
+/* ── buttons ────────────────────────────────────────────── */
 .btn-ink {
   position: relative;
   display: inline-flex;
@@ -276,7 +299,7 @@ body {
   background: rgba(27, 24, 19, 0.04);
 }
 
-/* ── form fields ────────────────────────────────────────────── */
+/* ── form fields ──────────────────────────────────────────── */
 .field {
   width: 100%;
   background: rgba(255, 255, 255, 0.38);
@@ -295,7 +318,7 @@ body {
   box-shadow: 0 0 0 3px rgba(168, 68, 28, 0.1);
 }
 
-/* ── accessibility helpers ────────────────────────────────── */
+/* ── accessibility helpers ──────────────────────────────── */
 :where(a:any-link, button, summary):focus-visible {
   outline: 2px solid var(--color-clay);
   outline-offset: 2px;
@@ -327,7 +350,7 @@ body {
   white-space: nowrap;
 }
 
-/* ── section reveal flash (hash navigation target) ─────────── */
+/* ── section reveal flash (hash navigation target) ─────── */
 .section-flash {
   animation: section-flash 1.2s ease;
 }
@@ -336,7 +359,7 @@ body {
   100% { background-color: transparent; }
 }
 
-/* ── scrollbars ─────────────────────────────────────────────── */
+/* ── scrollbars ─────────────────────────────────────────── */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(27, 24, 19, 0.28) transparent;
@@ -353,7 +376,7 @@ body {
   color: var(--color-paper-2);
 }
 
-/* ── no-JavaScript fallback ────────────────────────────────────
+/* ── no-JavaScript fallback ────────────────────────────────
    An inline script in the layout adds the class `js` to <html> as soon
    as scripts execute. Scroll-reveal elements are hidden by inline
    styles that the animation library writes into the SSR markup; if
@@ -373,7 +396,8 @@ html:not(.js) [data-reveal] {
   .animate-ping,
   .animate-pulse,
   .animate-sheen,
-  .section-flash {
+  .section-flash,
+  .thread-line::after {
     animation: none !important;
   }
 }

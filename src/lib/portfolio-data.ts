@@ -65,7 +65,7 @@ export const PROFILE = {
       location: "Patna, Bihar",
       period: "Origin",
       detail:
-        "First contact with structured knowledge. Mathematics and science ignited the curiosity that would later power my engineering journey.",
+        "The foundation — mathematics and science, and the first habit of finishing what I start.",
       glyph: "01",
       years: "Matriculation",
     },
@@ -76,7 +76,7 @@ export const PROFILE = {
       location: "Nalanda, Bihar",
       period: "Intermediate",
       detail:
-        "Sharpened analytical cores in the land of ancient Nalanda University. Physics and mathematics calibrated the launch vector toward computer science.",
+        "Physics and mathematics in the land of ancient Nalanda University — the last two years before engineering began.",
       glyph: "02",
       years: "Intermediate",
     },
@@ -87,14 +87,14 @@ export const PROFILE = {
       location: "Sheikhpura, Bihar",
       period: "Present",
       detail:
-        "Orbiting the Computer Science & Engineering curriculum. Two semesters logged — an 8.1 SGPA, then a 7.9 — trajectory stable, sights set higher.",
+        "Two semesters logged — an 8.1 SGPA, then a 7.9 — with sights set on a 9.0.",
       glyph: "03",
       years: "2024 — present",
     },
   ],
   performance: {
     programme: "B.Tech — Computer Science & Engineering",
-    note: "Two terms on the books. Engines nominal; the 9.0 orbit remains the target.",
+    note: "Two terms on the books — an 8.1, then a 7.9. The 9.0 target stands.",
     targetSgpa: 9,
     semesters: [
       { label: "Semester 01", sgpa: 8.1, note: "Distinction band — first attempt" },
@@ -135,7 +135,7 @@ export const PROFILE = {
       title: "Become a software engineer",
       codename: "MISSION 01",
       description:
-        "Evolve into a production-grade software engineer capable of architecting systems that scale across continents and, one day, star systems.",
+        "Grow into a software engineer whose work holds up in production — clean architecture, tested code, systems that scale.",
       progress: 38,
       eta: "In progress",
     },
@@ -143,7 +143,7 @@ export const PROFILE = {
       title: "Learn German",
       codename: "MISSION 02",
       description:
-        "Tune my neural net to the German linguistic frequency — the language of engineers, philosophers, and precision machinery.",
+        "Learn German well enough to work in it — the language of engineers and precision machinery.",
       progress: 12,
       eta: "Acquiring",
     },
@@ -151,7 +151,7 @@ export const PROFILE = {
       title: "Learn Japanese",
       codename: "MISSION 03",
       description:
-        "Sync with the Japanese linguistic protocol — the tongue of craft, minimalism, and relentless improvement (kaizen).",
+        "Learn Japanese steadily — a language of craft, minimalism and relentless improvement (kaizen).",
       progress: 8,
       eta: "Acquiring",
     },

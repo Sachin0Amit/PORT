@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Check, ArrowUpRight, FolderOpen } from "lucide-react";
+import { X, Check, FolderOpen } from "lucide-react";
 import { playSound } from "@/hooks/use-sound";
 import type { Profile } from "@/lib/portfolio-data";
 
@@ -187,10 +187,6 @@ export function ProjectDialog({
             <div className="flex items-center justify-between border-t border-ink/15 px-5 py-3 sm:px-7">
               <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-3">
                 Field note {project.glyph} · Filed by the author
-              </span>
-              <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-clay">
-                Read again
-                <ArrowUpRight className="h-3 w-3" />
               </span>
             </div>
           </motion.div>
